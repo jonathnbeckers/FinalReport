@@ -1073,7 +1073,6 @@
         jsonOutput.value = JSON.stringify(out, null, 2);
       });
 
-      // ---------- Auto update map from JSON ----------
       function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
       function updateRoomSensorsFromTraceJSON(roomId, jsonText) {
@@ -1105,7 +1104,7 @@
         const bbW = Math.max(1e-6, maxX - minX);
         const bbH = Math.max(1e-6, maxY - minY);
 
-        // overwrite sensors in roomData
+  
         roomData[roomId].tag = "Imported sensors";
         roomData[roomId].summary = "Sensors imported from uploaded image trace.";
         roomData[roomId].sensors = sensors.map((s, i) => {
@@ -1128,17 +1127,16 @@
           };
         });
 
-        // update DOM inside that room region
+
         const regionEl = document.querySelector(`.room-region[data-room-id="${roomId}"]`);
         if (!regionEl) {
           alert("Room element not found for: " + roomId);
           return;
         }
 
-        // remove old sensor dots/labels
         regionEl.querySelectorAll(".sensor-dot, .sensor-label").forEach(el => el.remove());
 
-        // create new ones + bind click events
+
         roomData[roomId].sensors.forEach((s) => {
           const dot = document.createElement("div");
           dot.id = s.domId;
@@ -1169,17 +1167,14 @@
         const txt = jsonOutput.value.trim();
         if (!txt) return alert("No JSON found. Click Export JSON first.");
 
-        // Change this to "office-3207" if you prefer overwriting the office instead:
         updateRoomSensorsFromTraceJSON("meeting-room", txt);
       });
 
-      // Resize handling
       window.addEventListener("resize", () => {
         drawHeatmap();
         fitTraceCanvas();
       });
 
-      // Initial
       selectRoom("vector-hallway");
       drawHeatmap();
       fitTraceCanvas();
@@ -1187,3 +1182,4 @@
     </script>
   </body>
 </html>
+
